@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700&family=Playfair+Display:wght@700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #0F0E17;
+  color: #FFFFFE;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+.header { text-align: center; margin-bottom: 2.5rem; }
+.header .label { font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase; color: #C84B96; font-weight: 700; margin-bottom: 0.5rem; }
+.header h1 { font-size: 2.8rem; font-weight: 800; background: linear-gradient(135deg, #8B5CF6, #C84B96); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.4rem; }
+.header .sub { font-size: 1rem; color: #94A1B2; }
+.header .count { display: inline-block; margin-top: 0.8rem; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); padding: 0.4rem 1.2rem; border-radius: 100px; font-size: 0.9rem; color: #8B5CF6; font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 1200px; margin: 0 auto; }
+.card { background: #1A1A2E; border-radius: 16px; padding: 1.8rem; border: 1px solid rgba(139, 92, 246, 0.1); }
+.card.full { grid-column: 1 / -1; }
+.card h3 { font-size: 1.1rem; color: #FFFFFE; margin-bottom: 0.3rem; font-family: 'DM Sans', sans-serif; font-weight: 700; }
+.card .card-sub { font-size: 0.75rem; color: #94A1B2; margin-bottom: 1.2rem; }
+
+.bar-row { display: flex; align-items: center; margin-bottom: 0.7rem; }
+.bar-label { width: 180px; font-size: 0.8rem; color: #94A1B2; text-align: right; padding-right: 12px; flex-shrink: 0; }
+.bar-track { flex: 1; height: 28px; background: rgba(255,255,255,0.04); border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 6px; display: flex; align-items: center; padding-left: 10px; font-size: 0.75rem; font-weight: 700; color: #fff; min-width: 40px; }
+.bar-count { font-size: 0.8rem; color: #94A1B2; width: 50px; text-align: right; padding-left: 8px; flex-shrink: 0; }
+
+.stats-row { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.stat-box { flex: 1; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.15); border-radius: 12px; padding: 1.2rem; text-align: center; }
+.stat-box .num { font-size: 2.4rem; font-weight: 800; font-family: 'Playfair Display', serif; color: #8B5CF6; }
+.stat-box .num.magenta { color: #C84B96; }
+.stat-box .num.green { color: #16A34A; }
+.stat-box .num.amber { color: #F59E0B; }
+.stat-box .desc { font-size: 0.75rem; color: #94A1B2; margin-top: 0.2rem; }
+
+.themes-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.theme-tag { background: rgba(139, 92, 246, 0.1); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: 100px; padding: 0.5rem 1rem; font-size: 0.8rem; color: #D4BFFF; font-weight: 500; }
+.theme-tag .tag-count { background: #8B5CF6; color: #fff; border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; margin-left: 6px; }
+.theme-tag.magenta { background: rgba(200, 75, 150, 0.1); border-color: rgba(200, 75, 150, 0.25); color: #F0B0D4; }
+.theme-tag.magenta .tag-count { background: #C84B96; }
+
+.compare-row { display: flex; gap: 1rem; align-items: stretch; }
+.compare-col { flex: 1; background: rgba(255,255,255,0.02); border-radius: 10px; padding: 1rem; }
+.compare-col h4 { font-size: 0.8rem; color: #94A1B2; margin-bottom: 0.6rem; font-weight: 500; }
+.compare-item { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.8rem; }
+.compare-item .val { font-weight: 700; color: #8B5CF6; }
+.compare-col.s2 .val { color: #C84B96; }
+.compare-col.s3 { border: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.05); }
+.compare-col.s3 .val { color: #10B981; }
+
+.insight-callout { background: linear-gradient(135deg, rgba(139, 92, 246, 0.12), rgba(200, 75, 150, 0.12)); border: 1px solid rgba(139, 92, 246, 0.2); border-radius: 12px; padding: 1.2rem 1.5rem; margin-top: 1rem; font-size: 0.85rem; color: #D4BFFF; line-height: 1.5; }
+.insight-callout strong { color: #FFFFFE; }
+.insight-callout.green { background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(139, 92, 246, 0.08)); border-color: rgba(16, 185, 129, 0.2); }
+
+.footer { text-align: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05); }
+.footer .brand { font-size: 0.75rem; letter-spacing: 3px; color: #94A1B2; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="label">Final Results · All Sessions</div>
+  <h1>Academy of Hope: AI Pulse Check</h1>
+  <div class="sub">All 3 Breakout Sessions Combined &nbsp;·&nbsp; March 20, 2026</div>
+  <div class="count">59 staff responded today</div>
+</div>
+
+<div style="max-width:1200px; margin: 0 auto 1.5rem;">
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="num">59</div>
+      <div class="desc">Total Responses</div>
+    </div>
+    <div class="stat-box">
+      <div class="num magenta">64%</div>
+      <div class="desc">Use AI Daily</div>
+    </div>
+    <div class="stat-box">
+      <div class="num green">10</div>
+      <div class="desc">Claude Users</div>
+    </div>
+    <div class="stat-box">
+      <div class="num amber">5%</div>
+      <div class="desc">Haven't Started</div>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+
+  <!-- USAGE FREQUENCY -->
+  <div class="card">
+    <h3>How Often Are You Using AI?</h3>
+    <div class="card-sub">59 responses across all 3 sessions</div>
+    <div class="bar-row">
+      <div class="bar-label">Daily</div>
+      <div class="bar-track"><div class="bar-fill" style="width:64%; background: linear-gradient(90deg, #8B5CF6, #A78BFA);">64%</div></div>
+      <div class="bar-count">38</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">A few times a week</div>
+      <div class="bar-track"><div class="bar-fill" style="width:17%; background: linear-gradient(90deg, #6D28D9, #8B5CF6);">17%</div></div>
+      <div class="bar-count">10</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Rarely</div>
+      <div class="bar-track"><div class="bar-fill" style="width:14%; background: linear-gradient(90deg, #C84B96, #E879B9);">14%</div></div>
+      <div class="bar-count">8</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Haven't started yet</div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%; background: linear-gradient(90deg, #F59E0B, #FCD34D);">5%</div></div>
+      <div class="bar-count">3</div>
+    </div>
+    <div class="insight-callout">
+      <strong>Session 3 was the most active group.</strong> 17 of 20 new respondents (85%) use AI daily. The org-wide daily rate climbed from 48% (session 1) to 59% (sessions 1+2) to 64% final. <strong>Nearly two-thirds of AoH staff are daily AI users.</strong>
+    </div>
+  </div>
+
+  <!-- DEPARTMENTS -->
+  <div class="card">
+    <h3>Responses by Department</h3>
+    <div class="card-sub">59 responses across 10 departments</div>
+    <div class="bar-row">
+      <div class="bar-label">Instruction / Teaching</div>
+      <div class="bar-track"><div class="bar-fill" style="width:27%; background: linear-gradient(90deg, #8B5CF6, #A78BFA);">27%</div></div>
+      <div class="bar-count">16</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Admin / Exec Leadership</div>
+      <div class="bar-track"><div class="bar-fill" style="width:12%; background: linear-gradient(90deg, #C84B96, #E879B9);">12%</div></div>
+      <div class="bar-count">7</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Other</div>
+      <div class="bar-track"><div class="bar-fill" style="width:12%; background: linear-gradient(90deg, #94A1B2, #CBD5E1);">12%</div></div>
+      <div class="bar-count">7</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Enrollment / Recruitment</div>
+      <div class="bar-track"><div class="bar-fill" style="width:10%; background: linear-gradient(90deg, #EF4444, #F87171);">10%</div></div>
+      <div class="bar-count">6</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Operations</div>
+      <div class="bar-track"><div class="bar-fill" style="width:8%; background: linear-gradient(90deg, #6D28D9, #8B5CF6);">8%</div></div>
+      <div class="bar-count">5</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">NEDP</div>
+      <div class="bar-track"><div class="bar-fill" style="width:8%; background: linear-gradient(90deg, #14B8A6, #5EEAD4);">8%</div></div>
+      <div class="bar-count">5</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Student Support</div>
+      <div class="bar-track"><div class="bar-fill" style="width:7%; background: linear-gradient(90deg, #3B82F6, #60A5FA);">7%</div></div>
+      <div class="bar-count">4</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">GED / Graduation</div>
+      <div class="bar-track"><div class="bar-fill" style="width:5%; background: linear-gradient(90deg, #10B981, #6EE7B7);">5%</div></div>
+      <div class="bar-count">3</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Human Resources</div>
+      <div class="bar-track"><div class="bar-fill" style="width:3%; background: linear-gradient(90deg, #F59E0B, #FCD34D);">3%</div></div>
+      <div class="bar-count">2</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">IT / Systems</div>
+      <div class="bar-track"><div class="bar-fill" style="width:3%; background: linear-gradient(90deg, #EC4899, #F472B6);">3%</div></div>
+      <div class="bar-count">2</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">PER</div>
+      <div class="bar-track"><div class="bar-fill" style="width:3%; background: linear-gradient(90deg, #A855F7, #C084FC);">3%</div></div>
+      <div class="bar-count">2</div>
+    </div>
+  </div>
+
+  <!-- TIME DRAINS -->
+  <div class="card">
+    <h3>What Eats Up Your Time?</h3>
+    <div class="card-sub">AI-clustered themes from 59 open-text responses</div>
+    <div class="themes-grid">
+      <div class="theme-tag">Email & Communications <span class="tag-count">13</span></div>
+      <div class="theme-tag magenta">Lesson Planning & Curriculum <span class="tag-count">12</span></div>
+      <div class="theme-tag">Grading & Assessments <span class="tag-count">4</span></div>
+      <div class="theme-tag magenta">Scheduling & Attendance <span class="tag-count">6</span></div>
+      <div class="theme-tag">Data Entry & Reporting <span class="tag-count">5</span></div>
+      <div class="theme-tag magenta">Phone Calls & Follow-ups <span class="tag-count">5</span></div>
+      <div class="theme-tag">Student Notes & Submissions <span class="tag-count">4</span></div>
+      <div class="theme-tag magenta">Meeting Notes & Tasks <span class="tag-count">3</span></div>
+      <div class="theme-tag">Performance Evals <span class="tag-count">2</span></div>
+      <div class="theme-tag magenta">Finance & Strategy <span class="tag-count">3</span></div>
+    </div>
+    <div class="insight-callout">
+      <strong>Lesson planning caught up to email.</strong> Session 3 was heavy with instructors. Lesson planning and curriculum design (12 mentions) is now neck-and-neck with email (13). <strong>Grading also emerged</strong> for the first time: Florenda wants AI to grade essays, Tina wants it for assessments. The Instruction department is screaming for an AI pilot.
+    </div>
+  </div>
+
+  <!-- AI WISHES -->
+  <div class="card">
+    <h3>If AI Could Handle One Thing...</h3>
+    <div class="card-sub">What 59 staff members want AI to do first</div>
+    <div class="themes-grid">
+      <div class="theme-tag">Lesson Plans & Curriculum <span class="tag-count">10</span></div>
+      <div class="theme-tag magenta">Email Drafts & Templates <span class="tag-count">8</span></div>
+      <div class="theme-tag">Scheduling & Task Planning <span class="tag-count">6</span></div>
+      <div class="theme-tag magenta">Assessments & Grading <span class="tag-count">5</span></div>
+      <div class="theme-tag">Notes, Reports & Salesforce <span class="tag-count">5</span></div>
+      <div class="theme-tag magenta">Phone Calls & Follow-ups <span class="tag-count">4</span></div>
+      <div class="theme-tag">Data Analysis & Dashboards <span class="tag-count">4</span></div>
+      <div class="theme-tag magenta">Meeting Summaries & Tasks <span class="tag-count">3</span></div>
+      <div class="theme-tag">Student Learning Platforms <span class="tag-count">2</span></div>
+      <div class="theme-tag magenta">Enrollment & Strategy <span class="tag-count">3</span></div>
+    </div>
+    <div class="insight-callout">
+      <strong>The #1 wish flipped.</strong> Lesson plans and curriculum (10 mentions) overtook email (8) as the thing staff most want AI to handle. Session 3 names: Elzora wants a full ELA curriculum. Tiah wants lessons drafted. Charles wants lesson planning, differentiation, and scaffolding. Thomas wants "everything. The lesson plans and PowerPoints." <strong>Instruction is the beachhead for Phase 2 pilots.</strong>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div class="card">
+    <h3>Which AI Tools Have You Tried?</h3>
+    <div class="card-sub">Session 3 captured tool selections (20 responses with tool data)</div>
+    <div class="bar-row">
+      <div class="bar-label">ChatGPT</div>
+      <div class="bar-track"><div class="bar-fill" style="width:90%; background: linear-gradient(90deg, #8B5CF6, #A78BFA);">90%</div></div>
+      <div class="bar-count">18</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Claude</div>
+      <div class="bar-track"><div class="bar-fill" style="width:50%; background: linear-gradient(90deg, #14B8A6, #5EEAD4);">50%</div></div>
+      <div class="bar-count">10</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Microsoft Copilot</div>
+      <div class="bar-track"><div class="bar-fill" style="width:55%; background: linear-gradient(90deg, #3B82F6, #60A5FA);">55%</div></div>
+      <div class="bar-count">11</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Other Tools</div>
+      <div class="bar-track"><div class="bar-fill" style="width:15%; background: linear-gradient(90deg, #F59E0B, #FCD34D);">15%</div></div>
+      <div class="bar-count">3</div>
+    </div>
+    <div class="insight-callout">
+      <strong>Session 3 blew the tool landscape wide open.</strong> Claude reached 10 users across sessions (including Jyoti, Cleve, Thomas, Dalilah, Cameron, and others). Copilot hit 11. And the "Other" field surfaced power users: Thomas uses Duck AI and Gamma. Carrington uses DeepSeek. Cameron uses Zoom AI Companion, Fireflies.ai, and Asana AI. <strong>Tool diversity is higher than anyone expected.</strong>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="card">
+    <h3>What Builds Your Trust in AI?</h3>
+    <div class="card-sub">All sessions combined · Multiple selections</div>
+    <div class="bar-row">
+      <div class="bar-label">I already trust it</div>
+      <div class="bar-track"><div class="bar-fill" style="width:39%; background: linear-gradient(90deg, #16A34A, #4ADE80);">39%</div></div>
+      <div class="bar-count">23</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Training on my specific tasks</div>
+      <div class="bar-track"><div class="bar-fill" style="width:32%; background: linear-gradient(90deg, #C84B96, #E879B9);">32%</div></div>
+      <div class="bar-count">19</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Clear guidelines from leadership</div>
+      <div class="bar-track"><div class="bar-fill" style="width:31%; background: linear-gradient(90deg, #F59E0B, #FCD34D);">31%</div></div>
+      <div class="bar-count">18</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Knowing my data is secure</div>
+      <div class="bar-track"><div class="bar-fill" style="width:27%; background: linear-gradient(90deg, #8B5CF6, #A78BFA);">27%</div></div>
+      <div class="bar-count">16</div>
+    </div>
+    <div class="bar-row">
+      <div class="bar-label">Seeing a coworker use it</div>
+      <div class="bar-track"><div class="bar-fill" style="width:12%; background: linear-gradient(90deg, #3B82F6, #60A5FA);">12%</div></div>
+      <div class="bar-count">7</div>
+    </div>
+    <div class="insight-callout green">
+      <strong>Trust is strong.</strong> 39% already trust AI outright. But the remaining 61% tell you exactly what they need: role-specific training (32%), clear governance from leadership (31%), and data security assurance (27%). <strong>Phase 2 is delivering all three.</strong>
+    </div>
+  </div>
+
+  <!-- SESSION COMPARISON -->
+  <div class="card full">
+    <h3>The Arc: Session 1 → Session 2 → Session 3</h3>
+    <div class="card-sub">How the story changed across three breakout groups</div>
+    <div class="compare-row">
+      <div class="compare-col">
+        <h4>Session 1 (21 responses)</h4>
+        <div class="compare-item"><span>Daily users</span><span class="val">48%</span></div>
+        <div class="compare-item"><span>Haven't started</span><span class="val">14%</span></div>
+        <div class="compare-item"><span>Top pain</span><span class="val">Email</span></div>
+        <div class="compare-item"><span>Trust vibe</span><span class="val">Cautious</span></div>
+        <div class="compare-item"><span>Claude users</span><span class="val">0</span></div>
+      </div>
+      <div class="compare-col s2">
+        <h4>Session 2 (18 responses)</h4>
+        <div class="compare-item"><span>Daily users</span><span class="val">72%</span></div>
+        <div class="compare-item"><span>Haven't started</span><span class="val">0%</span></div>
+        <div class="compare-item"><span>Top pain</span><span class="val">Lesson plans</span></div>
+        <div class="compare-item"><span>Trust vibe</span><span class="val">Confident</span></div>
+        <div class="compare-item"><span>Claude users</span><span class="val">1</span></div>
+      </div>
+      <div class="compare-col s3">
+        <h4>Session 3 (20 responses)</h4>
+        <div class="compare-item"><span>Daily users</span><span class="val">85%</span></div>
+        <div class="compare-item"><span>Haven't started</span><span class="val">0%</span></div>
+        <div class="compare-item"><span>Top pain</span><span class="val">Grading + curriculum</span></div>
+        <div class="compare-item"><span>Trust vibe</span><span class="val">Power users</span></div>
+        <div class="compare-item"><span>Claude users</span><span class="val">4</span></div>
+      </div>
+    </div>
+    <div class="insight-callout green">
+      <strong>Three sessions, three stories.</strong> Session 1 = the cautious majority (email, scheduling, "haven't started yet"). Session 2 = the confident middle (lesson plans, already trust it). Session 3 = the power users (grading, curriculum design, multi-tool, wants advanced use cases). <strong>This is your segmentation for Trainings 2-4.</strong> Beginners get fundamentals. The middle gets role-specific pilots. Power users get advanced prompting and workflow automation.
+    </div>
+  </div>
+
+  <!-- FINAL SUMMARY -->
+  <div class="card full">
+    <h3>What This Means for Phase 2</h3>
+    <div class="card-sub">Strategic recommendations from today's data</div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+      <div style="flex: 1; min-width: 280px; background: rgba(139,92,246,0.06); border: 1px solid rgba(139,92,246,0.15); border-radius: 12px; padding: 1.2rem;">
+        <div style="font-size: 0.7rem; letter-spacing: 2px; color: #8B5CF6; font-weight: 700; margin-bottom: 0.5rem;">TRAINING 2-4 DESIGN</div>
+        <div style="font-size: 0.85rem; color: #D4BFFF; line-height: 1.5;">Segment by session profile. Session 1 types need fundamentals + governance. Session 2 types need department pilots. Session 3 types need advanced prompting, multi-tool workflows, and peer leadership roles.</div>
+      </div>
+      <div style="flex: 1; min-width: 280px; background: rgba(200,75,150,0.06); border: 1px solid rgba(200,75,150,0.15); border-radius: 12px; padding: 1.2rem;">
+        <div style="font-size: 0.7rem; letter-spacing: 2px; color: #C84B96; font-weight: 700; margin-bottom: 0.5rem;">FIRST PILOT: INSTRUCTION</div>
+        <div style="font-size: 0.85rem; color: #F0B0D4; line-height: 1.5;">16 instructors responded. Their top 3 wishes: lesson planning, grading, and assessments. This is the largest department with the most specific, actionable AI use cases. Start here.</div>
+      </div>
+      <div style="flex: 1; min-width: 280px; background: rgba(16,185,129,0.06); border: 1px solid rgba(16,185,129,0.15); border-radius: 12px; padding: 1.2rem;">
+        <div style="font-size: 0.7rem; letter-spacing: 2px; color: #10B981; font-weight: 700; margin-bottom: 0.5rem;">GOVERNANCE IS NON-NEGOTIABLE</div>
+        <div style="font-size: 0.85rem; color: #A7F3D0; line-height: 1.5;">31% of staff said they need clear guidelines from leadership. 27% need data security assurance. The AI governance policy draft must be finalized and communicated org-wide before Training 2.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div class="brand">OptimaNova AI &nbsp;·&nbsp; Academy of Hope Phase 2 &nbsp;·&nbsp; Training #1 Final Report &nbsp;·&nbsp; 59 Responses</div>
+</div>
+
+</body>
+</html>
